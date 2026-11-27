@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Embaixadores Conebra</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{
+  --accent:#0E4A33; --gold:#C9A227;
+  --bg:#F5F3EC; --card:#FCFBF7; --ink:#14231B; --muted:#65726A; --line:rgba(20,35,27,.10);
+  --accent-soft:color-mix(in srgb,var(--accent) 11%,var(--card));
+  --accent-strong:color-mix(in srgb,var(--accent) 80%,#000);
+  --gold-soft:#F4EBC8;
+  --display:"Instrument Serif","GFS Didot",Georgia,serif; --body:Inter,system-ui,-apple-system,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{min-height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.5}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.shell{display:grid;grid-template-columns:250px 1fr;min-height:100vh}
+aside{padding:22px 14px;border-right:1px solid var(--line);position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:6px}
+.logo{font-weight:700;font-size:24px;letter-spacing:-.03em;padding:4px 10px 2px}
+.logo i{font-family:var(--display);font-weight:400;font-size:27px;color:var(--gold)}
+.logo-sub{font-size:11px;letter-spacing:.14em;color:var(--muted);padding:0 10px 18px;text-transform:uppercase}
+.nav-l{font-size:11px;letter-spacing:.14em;color:var(--muted);padding:6px 10px}
+.nav{display:flex;align-items:center;gap:12px;width:100%;border:0;background:none;padding:10px 12px;border-radius:14px;text-align:left;font-weight:500}
+.nav .ic{width:30px;height:30px;border-radius:10px;background:var(--accent-soft);display:grid;place-items:center;flex:none}
+.nav .ic svg{width:16px;height:16px}
+.nav:hover{background:var(--accent-soft)}
+.nav[aria-current="page"]{background:var(--accent-soft)}
+.nav[aria-current="page"] .ic{background:var(--accent);color:#fff}
+.dias{margin-top:auto;display:flex;align-items:center;gap:12px;background:var(--card);padding:12px;border-radius:18px;box-shadow:0 1px 0 var(--line)}
+.dias .bola{width:46px;height:46px;border-radius:50%;background:var(--accent);color:#F1DE8E;display:grid;place-items:center;font-family:var(--display);font-size:24px;line-height:1;flex:none}
+.dias b{display:block;font-size:13px}
+.dias span{font-size:12px;color:var(--muted)}
+main{padding:34px clamp(16px,4vw,48px) 60px;max-width:1120px;width:100%}
+h1{font-family:var(--display);font-weight:400;font-size:clamp(34px,5vw,50px);line-height:1.05;margin:0 0 6px;letter-spacing:-.01em;text-wrap:balance}
+h1 em,h2 em{color:var(--accent);font-style:italic}
+h2{font-family:var(--display);font-weight:400;font-size:26px;margin:0 0 10px;line-height:1.1}
+h3{margin:0}
+.sub{color:var(--muted);margin:0 0 24px;max-width:68ch}
+.eyebrow{font-size:11px;letter-spacing:.14em;color:var(--muted);text-transform:uppercase}
+.topo-linha{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:6px}
+.pill.so-celular{display:none}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.vit{grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px}
+.card{background:var(--card);border-radius:24px;padding:22px;box-shadow:0 1px 0 var(--line),0 10px 30px -22px rgba(0,0,0,.25)}
+.stat{text-align:center;padding:18px 10px}
+.stat b{display:block;font-family:var(--display);font-weight:400;font-size:40px;line-height:1;color:var(--accent)}
+.stat span{font-size:12px;color:var(--muted);display:block;margin-top:4px}
+.pill{display:inline-block;font-size:12px;padding:3px 10px;border-radius:99px;background:var(--accent-soft)}
+.btn{border:0;background:var(--accent);color:#fff;padding:10px 18px;border-radius:999px;font-weight:600;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-size:14px}
+.btn:hover{filter:brightness(1.12)}
+.btn.ghost{background:var(--accent-soft);color:var(--ink)}
+.btn.ghost:hover{filter:none;background:color-mix(in srgb,var(--accent) 18%,var(--card))}
+.btn.ouro{background:var(--gold);color:#1B2A20}
+.btn.sm{padding:6px 12px;font-size:13px}
+.btn[aria-disabled="true"]{opacity:.5;cursor:not-allowed;pointer-events:none}
+.seg{display:flex;flex-wrap:wrap;gap:6px;background:var(--accent-soft);border-radius:22px;padding:4px;width:max-content;max-width:100%;margin-bottom:22px}
+.seg button{border:0;background:none;padding:7px 14px;border-radius:99px;font-weight:500;font-size:14px}
+.seg button i{font-style:normal;font-size:11px;opacity:.65;margin-left:4px}
+.seg button[aria-pressed="true"]{background:var(--accent);color:#fff}
+.cartao{background:var(--card);border-radius:24px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 1px 0 var(--line),0 10px 30px -22px rgba(0,0,0,.25)}
+.capa{position:relative;aspect-ratio:9/12;background:#0B2E22;overflow:hidden}
+.capa img,.capa video{width:100%;height:100%;object-fit:cover;display:block}
+.capa video{object-fit:contain;background:#000}
+.vazio{position:absolute;inset:0;display:grid;place-content:center;gap:6px;text-align:center;padding:24px;color:#C4D6CB;background:
+  radial-gradient(circle at 18% 12%,rgba(201,162,39,.24),transparent 46%),
+  radial-gradient(circle at 88% 92%,rgba(255,255,255,.08),transparent 40%),
+  linear-gradient(160deg,#10553A,#08281C)}
+.vazio::before{content:"";position:absolute;inset:14px;border:1.5px dashed rgba(255,255,255,.2);border-radius:16px}
+.vazio b{font-family:var(--display);font-weight:400;font-size:30px;color:#fff;position:relative;line-height:1.05}
+.vazio small{font-size:12px;position:relative}
+.tocar{position:absolute;inset:0;border:0;background:linear-gradient(180deg,rgba(8,40,28,0) 50%,rgba(8,40,28,.5));display:grid;place-items:center;padding:0}
+.tocar span{width:62px;height:62px;border-radius:50%;background:var(--gold);color:#08281C;display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.35);transition:transform .15s}
+.tocar:hover span{transform:scale(1.08)}
+.tocar svg{width:24px;height:24px;margin-left:4px}
+.tarja{position:absolute;top:14px;left:14px;z-index:2;font-size:12px;font-weight:700;letter-spacing:.04em;padding:5px 12px;border-radius:99px;box-shadow:0 4px 12px rgba(0,0,0,.22)}
+.corpo{padding:18px 20px 20px;display:flex;flex-direction:column;gap:10px;flex:1}
+.corpo h3{font-size:17px;line-height:1.3;font-weight:600}
+.corpo p{margin:0;color:var(--muted);font-size:14px}
+.acoes{margin-top:auto;display:flex;gap:8px;flex-wrap:wrap;padding-top:6px}
+.fundo-janela{position:fixed;inset:0;background:rgba(10,24,17,.62);z-index:20;display:grid;place-items:start center;overflow:auto;padding:24px 14px}
+.janela{background:var(--bg);border-radius:28px;max-width:980px;width:100%;position:relative;overflow:hidden}
+.janela-in{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr)}
+.fundo-janela{place-items:center;overflow:hidden}
+.janela{height:min(92vh,880px);max-width:1080px}
+.janela-in{height:100%;grid-template-columns:auto minmax(0,1fr)}
+.janela .capa{height:100%;width:auto;aspect-ratio:9/16;min-height:0;background:#000}
+.janela-txt{overflow-y:auto;padding:26px 28px 30px;gap:16px;font-size:13.5px}
+.janela-txt h2{font-size:20px;margin-bottom:8px}
+.janela-txt p{font-size:13.5px}
+.janela-txt .passos{gap:8px}
+.janela-txt .passos li{padding:9px 12px;border-radius:14px}
+.janela-txt .passos .n{font-size:15px;min-width:52px;padding:6px 4px}
+.janela-txt .passos b,.janela-txt .passos span{font-size:13px}
+.janela-txt .lista{font-size:13px;gap:4px}
+.janela-txt .fala{font-size:16px;padding:12px 16px}
+.janela-txt .note{font-size:12.5px;padding:10px 12px}
+.janela-txt .pill{font-size:11.5px}
+.janela-txt{padding:30px 30px 32px;display:grid;gap:20px;align-content:start}
+.fechar{position:absolute;top:12px;right:12px;z-index:4;width:40px;height:40px;border-radius:50%;border:0;background:var(--card);font-size:18px;font-weight:700;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+.passos{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.passos li{display:grid;grid-template-columns:auto 1fr;gap:12px;background:var(--card);border-radius:18px;padding:12px 14px;box-shadow:0 1px 0 var(--line)}
+.passos .n{font-family:var(--display);font-size:20px;line-height:1;color:var(--accent);background:var(--accent-soft);border-radius:12px;min-width:64px;padding:9px 6px;text-align:center;align-self:start}
+.passos b{display:block;font-size:14px}
+.passos span{color:var(--muted);font-size:14px}
+.lista{margin:0;padding-left:20px;display:grid;gap:6px}
+.fala{background:var(--gold-soft);border-radius:18px;padding:14px 18px;font-size:14px;font-family:var(--display);font-style:italic;font-size:19px;line-height:1.3}
+.dados{display:flex;gap:8px;flex-wrap:wrap}
+.meta{display:flex;gap:8px;flex-wrap:wrap}
+.note{font-size:13px;color:var(--muted);background:var(--accent-soft);padding:12px 14px;border-radius:14px}
+.note.ouro{background:var(--gold-soft);color:var(--ink)}
+.fato{display:grid;gap:6px;align-content:start}
+.fato h3{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.fato p{margin:0;font-weight:500}
+.fato .btn{justify-self:start;margin-top:4px}
+.chk{display:flex;align-items:center;gap:12px;padding:10px 4px;border-bottom:1px solid var(--line)}
+.chk:last-child{border-bottom:0}
+.box{width:24px;height:24px;border-radius:8px;background:var(--accent);flex:none;display:grid;place-items:center;color:#fff;font-size:14px}
+.sec{margin-bottom:34px}
+.padrao h2{margin-bottom:8px}
+.padrao ul{margin:0;padding-left:19px;display:grid;gap:6px;font-size:14px}
+.reserva{border:2px dashed var(--line);border-radius:24px;padding:22px;color:var(--muted)}
+.aviso-copia{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:99px;font-weight:600;z-index:40;animation:up .3s}
+@keyframes up{from{opacity:0;transform:translate(-50%,10px)}}
+@media (max-width:760px){
+  .shell{grid-template-columns:1fr}
+  aside{position:fixed;bottom:0;left:0;right:0;top:auto;height:auto;flex-direction:row;overflow-x:auto;padding:8px;background:var(--card);border-top:1px solid var(--line);border-right:0;z-index:15;gap:2px;justify-content:center}
+  .logo,.logo-sub,.nav-l,.dias{display:none}
+  .nav{flex-direction:column;gap:2px;padding:6px 14px;font-size:12px;width:auto;flex:none}
+  main{padding-bottom:110px}
+  .pill.so-celular{display:inline-block}
+  .janela-in{grid-template-columns:1fr}
+  .janela .capa{aspect-ratio:9/13;width:100%;height:auto;min-height:0;max-height:70vh}
+  .janela-txt{padding:20px 18px 26px;overflow:visible}
+  .fundo-janela{padding:0;overflow:auto;place-items:start center}
+  .janela{border-radius:0;min-height:100%;height:auto}
+  .janela-in{height:auto}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="shell">
+  <aside id="side"></aside>
+  <main id="app"></main>
+</div>
+<div id="janela-raiz"></div>
+<script>
+(function(){
+"use strict";
+var LINK_INGRESSO="https://conebra.net";
+
+var TIPOS={
+  "Humor":{bg:"#C9A227",tx:"#08281C"},
+  "Informativo":{bg:"#0E4A33",tx:"#FFFFFF"},
+  "Educativo":{bg:"#1F6F78",tx:"#FFFFFF"},
+  "Bastidores":{bg:"#6B4F2A",tx:"#FFFFFF"},
+  "Convite":{bg:"#08281C",tx:"#F1DE8E"},
+  "Inspiração":{bg:"#5B3A63",tx:"#FFFFFF"}
+};
+
+var IDEIAS=[
+ {id:"i01",tipo:"Informativo",titulo:"3 motivos para não ficar de fora",duracao:"30 a 40 segundos",
+  resumo:"Você aponta três motivos reais para ir ao Conebra, um de cada vez, com texto na tela.",
+  objetivo:"Fazer a pessoa entender rápido o que ela ganha indo ao evento e clicar para pegar o ingresso.",
+  estrutura:[
+   {t:"0 a 3s",n:"Abertura",d:"Diga a data e o lugar logo de cara. Exemplo: dias 5 e 6 de março, em Goiânia."},
+   {t:"3 a 25s",n:"Os três motivos",d:"Um motivo por vez, com um número na tela (1, 2, 3). Use fatos do evento, como os dois dias de imersão presencial, mais de 5 mil empreendedores e as rodadas de negócios."},
+   {t:"25 a 35s",n:"Fechamento",d:"Diga que o ingresso VIP é gratuito e convide a pessoa para ir. Se quiser, avise que tem mais informações na legenda ou no site do Conebra."}],
+  aplicar:["Escolha os três motivos que mais importam para o seu público. Quem tem loja pensa diferente de quem é profissional liberal.","Mostre o seu rosto na abertura e use texto grande na tela em cada motivo.","Se quiser fechar com um convite, faça um só, como \"vem comigo para o Conebra\"."],
+  exemplo:"Em março, Goiânia recebe mais de 5 mil empreendedores em dois dias de imersão. Eu vou te dar três motivos para você estar lá.",
+  usar:["5 e 6 de março","+5 mil empreendedores","Ingresso gratuito pelo link"],video:"",capa:"",link:""},
+
+ {id:"i02",tipo:"Humor",titulo:"Desculpas para não ir (e por que não colam)",duracao:"20 a 30 segundos",
+  resumo:"Você interpreta a pessoa que sempre acha uma desculpa e responde cada uma com um fato do evento.",
+  objetivo:"Quebrar as objeções mais comuns de um jeito leve: dinheiro, distância e tempo.",
+  estrutura:[
+   {t:"0 a 3s",n:"A desculpa 1",d:"Você, de cara séria: \"Não vou porque é caro.\" Corte seco para a resposta."},
+   {t:"3 a 12s",n:"A resposta",d:"O ingresso VIP é gratuito pelo link. Repita o mesmo formato para \"moro longe\" (transfer gratuito do aeroporto e hotéis com desconto) e para \"não tenho tempo\" (são só dois dias, em um fim de semana)."},
+   {t:"12 a 25s",n:"Virada final",d:"Você muda de roupa ou de cenário e aparece pronta para ir. Fecha com o convite."}],
+  aplicar:["Troque as desculpas por aquelas que o seu público realmente fala. Se você conhece a turma, a graça vem do que é verdade para ela.","Use um objeto simples para marcar cada desculpa, como um óculos ou um chapéu.","Mantenha o tom de brincadeira, sem criticar quem não vai."],
+  exemplo:"\"Eu não vou porque é caro.\" É gratuito. \"Eu moro longe.\" Tem transfer gratuito do aeroporto.",
+  usar:["Ingresso gratuito pelo link","Transfer gratuito do aeroporto","Hospedagens com desconto"],video:"",capa:"",link:""},
+
+ {id:"i03",tipo:"Humor",titulo:"O empresário antes e depois",duracao:"15 a 25 segundos",
+  resumo:"Uma transição rápida mostra o empresário sufocado no operacional virando o gestor que olha o negócio de cima.",
+  objetivo:"Despertar identificação com a dor do dono de negócio e apresentar o que o evento propõe.",
+  estrutura:[
+   {t:"0 a 8s",n:"Antes",d:"Cena exagerada: telefone tocando, planilha aberta, cara de cansaço. Texto na tela: \"Preso ao operacional\"."},
+   {t:"8 a 10s",n:"Transição",d:"Um estalo de dedos, um giro ou uma passada de mão na frente da câmera."},
+   {t:"10 a 22s",n:"Depois",d:"Cena calma: você em pé, de braços cruzados, confiante. Texto: \"Gestor estratégico\". Feche chamando para o evento."}],
+  aplicar:["Use as frases do quadro \"antes e depois\" do site como texto na tela.","Diga que é o que o evento se propõe a trabalhar, nunca como garantia de resultado.","Escolha um cenário de trabalho real, como o seu balcão ou a sua mesa."],
+  exemplo:"Antes: preso ao operacional, sem tempo para pensar no crescimento. Depois: olhando o negócio de cima e decidindo com visão de futuro.",
+  usar:["Quadro antes e depois do site","5 e 6 de março"],video:"",capa:"",link:""},
+
+ {id:"i04",tipo:"Educativo",titulo:"Como garantir seu ingresso em 3 passos",duracao:"25 a 35 segundos",
+  resumo:"Gravação da tela do celular mostrando, passo a passo, como chegar ao ingresso e ao grupo VIP.",
+  objetivo:"Tirar a dúvida de quem quer ir, mas não sabe por onde começar.",
+  estrutura:[
+   {t:"0 a 4s",n:"Promessa",d:"\"Em 30 segundos eu te mostro como pegar o seu ingresso do Conebra.\""},
+   {t:"4 a 28s",n:"Os três passos",d:"Grave a tela: 1) abrir conebra.net, 2) tocar em Garanta seu ingresso e preencher, 3) entrar no grupo VIP do WhatsApp. Escreva cada passo na tela."},
+   {t:"28 a 35s",n:"Fechamento",d:"Mostre o seu rosto e convide: \"vamos juntos?\""}],
+  aplicar:["Antes de gravar, abra o site e confira se os passos continuam iguais.","Mostre o dedo tocando nos botões, assim a pessoa não se perde.","Salve este vídeo nos destaques do seu perfil."],
+  exemplo:"Em 30 segundos eu te mostro como garantir o seu ingresso gratuito do Conebra.",
+  usar:["conebra.net","Ingresso gratuito pelo link","Grupo VIP"],video:"",capa:"",link:""},
+
+ {id:"i05",tipo:"Informativo",titulo:"Para quem é o Conebra?",duracao:"25 a 40 segundos",
+  resumo:"Você fala diretamente com um tipo de público por vez, mostrando que o evento tem lugar para ele.",
+  objetivo:"Ajudar cada pessoa a se enxergar no evento e sentir que ele é para ela.",
+  estrutura:[
+   {t:"0 a 3s",n:"Pergunta",d:"\"Você é dono de negócio, profissional liberal ou está começando agora? O Conebra é para você.\""},
+   {t:"3 a 30s",n:"Três perfis",d:"Cite três perfis do site, um por vez, com uma frase curta sobre o que o evento oferece a cada um."},
+   {t:"30 a 38s",n:"Fechamento",d:"Convide a pessoa a marcar um amigo que se encaixa."}],
+  aplicar:["Escolha os perfis que combinam com quem te segue.","Se o seu público é de uma área, como saúde ou direito, fale o nome da área.","Peça para marcar alguém, isso espalha o vídeo."],
+  exemplo:"Médicos, dentistas, advogados, consultores: o Conebra também é feito para quem quer fortalecer a marca pessoal.",
+  usar:["Públicos do evento","Estudantes e jovens empreendedores","Profissionais liberais"],video:"",capa:"",link:""},
+
+ {id:"i06",tipo:"Educativo",titulo:"Como aproveitar um congresso ao máximo",duracao:"30 a 45 segundos",
+  resumo:"Cinco dicas práticas para quem vai a um congresso pela primeira vez.",
+  objetivo:"Posicionar você como alguém que entende de eventos e mostrar que ir ao Conebra exige preparo e rende mais.",
+  estrutura:[
+   {t:"0 a 3s",n:"Abertura",d:"\"Vai ao Conebra? Faça isso antes de chegar.\""},
+   {t:"3 a 35s",n:"Cinco dicas",d:"Ex.: escolher as palestras com antecedência, levar o contato pronto para passar, falar com pelo menos cinco pessoas por dia, usar o agente de inteligência artificial do evento para conexões, anotar o que aprender."},
+   {t:"35 a 45s",n:"Fechamento",d:"Peça para salvar o vídeo e convide para o evento."}],
+  aplicar:["Use dicas que você mesma já usou ou que sabe que funcionam.","Faça um vídeo curto por dica se quiser criar uma série.","Peça para salvar, assim a pessoa volta ao vídeo na semana do evento."],
+  exemplo:"Dica 1: abra a programação e marque as palestras que combinam com o seu momento.",
+  usar:["Agente de inteligência artificial para conexões","2 dias de imersão","Feira de negócios"],video:"",capa:"",link:""},
+
+ {id:"i07",tipo:"Informativo",titulo:"Chegando em Goiânia para o Conebra",duracao:"25 a 35 segundos",
+  resumo:"Tudo o que quem vem de fora precisa saber: transfer, hospedagem e endereço.",
+  objetivo:"Tirar o medo da logística para quem mora em outra cidade ou estado.",
+  estrutura:[
+   {t:"0 a 3s",n:"Abertura",d:"\"Vem de fora? Olha como é fácil chegar ao Conebra.\""},
+   {t:"3 a 28s",n:"Logística",d:"Fale do transfer gratuito do aeroporto até o evento, dos hotéis parceiros com desconto e do endereço: Centro de Convenções de Goiânia, Rua 4, nº 1400, Setor Central."},
+   {t:"28 a 35s",n:"Fechamento",d:"Se quiser, diga que a lista de hotéis parceiros está no site do Conebra."}],
+  aplicar:["Mostre um mapa ou o prédio no vídeo, se você tiver imagens suas.","Se você mora em Goiânia, grave como se estivesse recebendo uma visita.","Confira no site se a lista de hotéis foi atualizada antes de postar."],
+  exemplo:"O Conebra tem transfer gratuito do aeroporto até o local do evento. Chegar é a parte mais fácil.",
+  usar:["Transfer gratuito do aeroporto","Hotéis parceiros","Centro de Convenções de Goiânia"],video:"",capa:"",link:""},
+
+ {id:"i08",tipo:"Inspiração",titulo:"Por que eu vou ao Conebra",duracao:"30 a 45 segundos",
+  resumo:"Depoimento pessoal e sincero sobre o que te move a estar no evento.",
+  objetivo:"Criar conexão pela história, não pela venda. Quem se identifica com você vai querer ir junto.",
+  estrutura:[
+   {t:"0 a 4s",n:"Frase forte",d:"Comece com um motivo verdadeiro. Exemplo: \"Eu vou ao Conebra porque estou cansada de empreender sozinha.\""},
+   {t:"4 a 32s",n:"A sua história",d:"Conte em primeira pessoa o que você espera viver lá e o que quer aprender ou conhecer."},
+   {t:"32 a 45s",n:"Convite",d:"Termine chamando a pessoa para ir junto."}],
+  aplicar:["Use a sua história real. Se não for verdade, o público percebe.","Não prometa resultado, fale do que você quer viver.","Grave em um lugar que tenha a ver com a sua rotina."],
+  exemplo:"Eu vou ao Conebra porque quero estar entre gente que também quer crescer. E você, vai comigo?",
+  usar:["5 e 6 de março","Goiânia","Ingresso gratuito pelo link"],video:"",capa:"",link:""},
+
+ {id:"i09",tipo:"Convite",titulo:"Contagem regressiva",duracao:"10 a 15 segundos",
+  resumo:"Uma série de vídeos curtos, um por semana, avisando quantos dias faltam.",
+  objetivo:"Manter o evento na cabeça da audiência até março, sem esforço de roteiro.",
+  estrutura:[
+   {t:"0 a 3s",n:"O número",d:"Mostre na tela, bem grande: \"Faltam 60 dias\"."},
+   {t:"3 a 10s",n:"Um fato",d:"Diga uma informação do evento em cada vídeo, uma por semana: data, local, rodadas de negócios, transfer, grupo VIP."},
+   {t:"10 a 15s",n:"Convite",d:"\"Vem comigo.\" Se quiser, diga que tem mais informações na legenda."}],
+  aplicar:["Use sempre o mesmo cenário e a mesma roupa para o vídeo virar um quadro conhecido.","O número de dias aparece no topo desta página e muda todo dia.","Poste sempre no mesmo dia da semana."],
+  exemplo:"Faltam 60 dias para o Conebra. Hoje eu quero te lembrar da data: 5 e 6 de março.",
+  usar:["5 e 6 de março","Contador de dias","Grupo VIP"],video:"",capa:"",link:""},
+
+ {id:"i10",tipo:"Educativo",titulo:"Mito ou verdade sobre o Conebra",duracao:"25 a 40 segundos",
+  resumo:"Você lê afirmações que as pessoas acreditam e responde mito ou verdade, com o fato por trás.",
+  objetivo:"Corrigir dúvidas comuns de um jeito rápido e que prende até o fim.",
+  estrutura:[
+   {t:"0 a 3s",n:"Abertura",d:"\"Mito ou verdade sobre o Conebra? Vamos ver.\""},
+   {t:"3 a 32s",n:"As afirmações",d:"Três ou quatro, por exemplo: \"O ingresso é pago\" (mito, o ingresso VIP é gratuito pelo link), \"Tem transfer do aeroporto\" (verdade), \"É só para dono de empresa grande\" (mito, o público inclui estudantes e profissionais liberais)."},
+   {t:"32 a 40s",n:"Fechamento",d:"Convide para tirar outras dúvidas nos comentários."}],
+  aplicar:["Pergunte aos seus seguidores quais dúvidas eles têm e use as mais comuns.","Use o gesto de mão: polegar para cima e para baixo.","Releia as perguntas frequentes do site antes de gravar."],
+  exemplo:"Mito ou verdade: o Conebra só tem palestra? Verdade? Mito! Tem também feira de negócios e rodadas de negócios.",
+  usar:["Perguntas frequentes do site","Ingresso gratuito pelo link","Rodadas de negócios"],video:"",capa:"",link:""},
+
+ {id:"i11",tipo:"Bastidores",titulo:"Meu dia me preparando para o Conebra",duracao:"20 a 40 segundos",
+  resumo:"Cenas rápidas do seu dia a dia enquanto você se organiza e divulga o evento.",
+  objetivo:"Mostrar que você faz parte do evento e dar um jeito leve e humano de convidar.",
+  estrutura:[
+   {t:"0 a 3s",n:"Abertura",d:"Uma cena com movimento, como você abrindo a agenda ou separando o material."},
+   {t:"3 a 30s",n:"Cenas do dia",d:"Três ou quatro cenas curtas: conversando com alguém sobre o evento, escolhendo as palestras, mandando o link no WhatsApp."},
+   {t:"30 a 40s",n:"Convite",d:"Fale para a câmera e convide a pessoa para fazer parte."}],
+  aplicar:["Mostre cenas reais. Não precisa de produção, precisa de verdade.","Coloque música baixa e a sua voz por cima.","Use este formato nos stories também."],
+  exemplo:"Hoje eu estou separando tudo para o Conebra e convidando a turma. Quer vir junto?",
+  usar:["5 e 6 de março","Grupo VIP","Site conebra.net"],video:"",capa:"",link:""}
+];
+
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function achar(id){return IDEIAS.filter(function(i){return i.id===id})[0]}
+var ESTADO={aba:"ideias",filtro:"Todos"};
+var PLAY='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.4-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z"/></svg>';
+var ICONES={
+ ideias:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg>',
+ evento:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>'
+};
+function diasParaEvento(){
+  var hoje=new Date();hoje.setHours(0,0,0,0);
+  return Math.round((new Date(2027,2,5)-hoje)/864e5);
+}
+var NAV=[["ideias","Ideias de conteúdo"],["evento","Informações do evento"]];
+function renderSide(){
+  var d=diasParaEvento();
+  document.getElementById("side").innerHTML=
+   '<div class="logo" style="padding-bottom:18px;line-height:1.05"><span style="font-style:italic">Embaixadores</span> <span style="font-family:var(--display);font-style:italic;font-weight:400;color:var(--accent);font-size:28px;letter-spacing:0">Conebra 2027</span></div><div class="nav-l">MENU</div>'+
+   NAV.map(function(n){return '<button class="nav" data-aba="'+n[0]+'"'+(ESTADO.aba===n[0]?' aria-current="page"':'')+'><span class="ic">'+ICONES[n[0]]+'</span>'+n[1]+'</button>'}).join("")+
+   '<div class="dias"><span class="bola">'+(d>0?d:"•")+'</span><div><b>'+(d>0?'dias para o Conebra':'Conebra 2027')+'</b><span>5 e 6 de março, Goiânia</span></div></div>';
+}
+function tarjaHTML(i){var c=TIPOS[i.tipo];return '<span class="tarja" style="background:'+c.bg+';color:'+c.tx+'">'+esc(i.tipo)+'</span>'}
+function capaHTML(i){
+  var fundo=i.capa?'<img src="'+esc(i.capa)+'" alt="Capa do vídeo: '+esc(i.titulo)+'" loading="lazy">':
+    '<div class="vazio"><b>Vídeo em breve</b><small>O modelo deste conteúdo será colocado aqui</small></div>';
+  var botao=i.video?'<button class="tocar" data-tocar="'+i.id+'" aria-label="Assistir ao vídeo: '+esc(i.titulo)+'"><span>'+PLAY+'</span></button>':'';
+  return '<div class="capa" data-capa="'+i.id+'">'+fundo+botao+tarjaHTML(i)+'</div>';
+}
+function botaoLink(i,cls){
+  return i.link?'<a class="btn '+cls+'" href="'+esc(i.link)+'" target="_blank" rel="noopener">Abrir vídeo original</a>':
+    '<span class="btn '+cls+'" aria-disabled="true">Link em breve</span>';
+}
+function pillDias(){var d=diasParaEvento();return d>0?'<span class="pill so-celular">'+d+' dias para o Conebra</span>':''}
+function renderIdeias(){
+  var tipos=["Todos"].concat(Object.keys(TIPOS));
+  var chips=tipos.map(function(t){
+    var n=t==="Todos"?IDEIAS.length:IDEIAS.filter(function(i){return i.tipo===t}).length;
+    if(!n)return"";
+    return '<button data-filtro="'+esc(t)+'" aria-pressed="'+(ESTADO.filtro===t)+'">'+esc(t)+'<i>'+n+'</i></button>';
+  }).join("");
+  var lista=IDEIAS.filter(function(i){return ESTADO.filtro==="Todos"||i.tipo===ESTADO.filtro});
+  var cards=lista.map(function(i){
+    return '<article class="cartao">'+capaHTML(i)+
+      '<div class="corpo"><h3>'+esc(i.titulo)+'</h3><p>'+esc(i.resumo)+'</p>'+
+      '<div class="meta"><span class="pill">'+esc(i.duracao)+'</span></div>'+
+      '<div class="acoes"><button class="btn" data-ver="'+i.id+'">Ver mais</button>'+botaoLink(i,"ghost")+'</div></div></article>';
+  }).join("");
+  return '<div class="topo-linha"><span class="eyebrow">Banco de ideias para embaixadores</span>'+pillDias()+'</div>'+
+    '<h1>Ideias de <em>conteúdo</em>.</h1>'+
+    '<p class="sub">Escolha uma ideia, veja a estrutura do vídeo e adapte para o seu perfil. Toque no vídeo para assistir aqui mesmo. Se ele não abrir, use o botão para ir ao vídeo original.</p>'+
+    '<div class="seg" role="group" aria-label="Filtrar por tipo de conteúdo">'+chips+'</div>'+
+    '<div class="grid vit">'+cards+'</div>';
+}
+var FATOS=[
+ ["Nome","CONEBRA 2027, o Maior Congresso de Empreendedorismo do Brasil"],
+ ["Datas","5 e 6 de março de 2027 (sexta e sábado)"],
+ ["Local","Centro de Convenções de Goiânia. Rua 4, nº 1400, Setor Central, Goiânia, GO"],
+ ["Formato","2 dias de imersão presencial e troca de contatos"],
+ ["Ingresso","Ingresso VIP gratuito pelo link (de R$ 697,00 por R$ 0,00)"],
+ ["Onde garantir","conebra.net, no botão para garantir o ingresso. O grupo VIP no WhatsApp também tem o link da vaga"]
+];
+var INCLUSO=[
+ "Acesso aos dois dias de congresso","Kit personalizado do evento","Acesso à feira de negócios e empreendedorismo",
+ "Entrada liberada em toda a programação de palestras","Agente de inteligência artificial para conexões entre os participantes",
+ "Rodadas de negócios","Transfer gratuito do aeroporto até o local do evento","Hospedagens com desconto nos hotéis parceiros","Grupo VIP no WhatsApp"
+];
+var PUBLICO=[
+ ["Empresários e donos de negócio","Quem já tem empresa e busca gestão, inovação e crescimento."],
+ ["Empreendedores em expansão","Quem quer o próximo passo, com contatos, investidores e parcerias."],
+ ["Startups e inovadores","Negócios novos que querem visibilidade e conexão com aceleradoras e fundos."],
+ ["Líderes e gestores","Quem lidera equipes e quer evoluir em vendas, liderança e alta performance."],
+ ["Investidores e anjos","Quem procura oportunidades reais em empresas brasileiras."],
+ ["Profissionais liberais e autônomos","Médicos, dentistas, advogados e consultores que querem fortalecer a marca pessoal."],
+ ["Franqueados e franqueadores","Quem quer ampliar resultados e acelerar a expansão de franquias."],
+ ["Associações, entidades e cooperativas","Líderes de classe que querem fomentar negócios e fortalecer a região."],
+ ["Estudantes e jovens empreendedores","Quem quer aprender cedo e construir uma rede de contatos desde já."]
+];
+var PADROES=[
+ {t:"Imagem",l:["Grave em pé, com o celular na altura dos olhos.","Use a câmera de trás, ela tem mais qualidade.","Limpe a lente com um pano antes de gravar.","Apoie o celular em um suporte ou segure firme com as duas mãos.","Grave na melhor qualidade que o seu celular permite."]},
+ {t:"Áudio",l:["Escolha um lugar silencioso, sem ventilador, ar-condicionado ou trânsito.","Fale a uns 30 centímetros do celular, ou use microfone de lapela.","Grave 5 segundos de teste e ouça com fone antes de gravar tudo.","Fale devagar e com clareza. Se tiver música, deixe baixa e a sua voz sempre à frente."]},
+ {t:"Luz e cenário",l:["Fique de frente para a janela ou para a luz, nunca com a luz atrás de você.","Deixe o fundo limpo e organizado.","Evite luz de teto muito amarela ou muito forte.","Se for gravar à noite, use uma luz na frente do rosto."],o:true},
+ {t:"Roteiro e tempo",l:["Os 3 primeiros segundos decidem. Comece direto, sem enrolar com cumprimentos longos.","Uma ideia por vídeo."]},
+ {t:"Texto e legenda",l:["Coloque legenda no vídeo, muita gente assiste sem som.","Releia o texto para não deixar erro de português.","Marque @conebra na publicação.","Se quiser, coloque na legenda as informações do ingresso. Copie desta aba o que fizer mais sentido para o seu vídeo."],o:true},
+ {t:"Cuidados com a informação",l:["Não invente números, depoimentos ou promessas de resultado.","Use só os dados desta aba. Se tiver dúvida, pergunte antes de postar.","Confira data e local antes de publicar.","Use só imagens e vídeos seus ou do material oficial do Conebra."]}
+];
+function renderEvento(){
+  return '<div class="topo-linha"><span class="eyebrow">Tudo o que você pode citar</span>'+pillDias()+'</div>'+
+  '<h1>Informações do <em>evento</em>.</h1>'+
+  '<p class="sub">Os dados vêm do site oficial, conebra.net. Se algo mudar, o site é a fonte certa.</p>'+
+  '<div class="grid g3 sec">'+
+   '<div class="card stat"><b>2 dias</b><span>de imersão presencial</span></div>'+
+   '<div class="card stat"><b>+5 mil</b><span>empreendedores de todo o Brasil</span></div>'+
+   '<div class="card stat"><b>+100 milhões</b><span>de reais em negócios fechados nas últimas edições (dado do site)</span></div>'+
+   '<div class="card stat"><b>R$ 0</b><span>ingresso VIP gratuito pelo link</span></div></div>'+
+  '<section class="sec"><h2>O <em>essencial</em></h2><div class="grid g2">'+
+   FATOS.map(function(f,k){return '<div class="card fato"><h3>'+esc(f[0])+'</h3><p>'+esc(f[1])+'</p><button class="btn ghost sm" data-copiar="'+k+'">Copiar texto</button></div>'}).join("")+
+  '</div><p style="margin:16px 0 0"><a class="btn ouro" href="'+esc(LINK_INGRESSO)+'" target="_blank" rel="noopener">Abrir conebra.net</a></p></section>'+
+  '<section class="sec"><h2>O que o participante <em>recebe</em></h2><div class="card">'+INCLUSO.map(function(x){return '<div class="chk"><span class="box">✓</span><span>'+esc(x)+'</span></div>'}).join("")+'</div></section>'+
+  '<section class="sec"><h2>Para quem é o <em>evento</em></h2><div class="grid g2">'+
+   PUBLICO.map(function(p){return '<div class="card fato"><h3>'+esc(p[0])+'</h3><p>'+esc(p[1])+'</p></div>'}).join("")+'</div></section>'+
+  '<section class="sec"><h2>Palestrantes <em>confirmados</em></h2><div class="reserva">Espaço reservado. A lista de palestrantes será preenchida aqui quando for liberada. Até lá, não cite nomes que não estejam no site oficial.</div></section>'+
+  '<section class="sec"><h2>Padrões para gravar com <em>qualidade</em></h2>'+
+   '<p class="sub" style="margin-top:0">Siga estes cuidados em todos os vídeos. Eles fazem mais diferença do que qualquer equipamento caro.</p>'+
+   '<div class="grid g2">'+PADROES.map(function(p){return '<div class="card padrao"><h2>'+esc(p.t)+'</h2><ul>'+p.l.map(function(x){return '<li>'+esc(x)+'</li>'}).join("")+'</ul></div>'}).join("")+'</div></section>'+
+  '<p class="note ouro"><b>Antes de postar.</b> Releia o vídeo, confira data e local e veja se você marcou @conebra. Use só os dados que estão nesta página.</p>';
+}
+function abrirJanela(id){
+  var i=achar(id);if(!i)return;
+  var html='<div class="fundo-janela" data-fundo role="dialog" aria-modal="true" aria-label="'+esc(i.titulo)+'"><div class="janela"><button class="fechar" data-fechar aria-label="Fechar">✕</button>'+
+   '<div class="janela-in">'+capaHTML(i)+
+   '<div class="janela-txt">'+
+    '<div><div class="meta" style="margin-bottom:10px"><span class="pill">'+esc(i.tipo)+'</span><span class="pill">'+esc(i.duracao)+'</span></div><h1 style="font-size:clamp(24px,2.6vw,30px)">'+esc(i.titulo)+'</h1></div>'+
+    '<div><div class="eyebrow" style="margin-bottom:6px">Para que serve</div><p style="margin:0">'+esc(i.objetivo)+'</p></div>'+
+    '<p class="note" style="margin:0">Tudo aqui são sugestões, não regras. Use o modelo como inspiração e adapte ao seu jeito de falar.</p>'+
+    '<div><h2>Uma estrutura <em>possível</em></h2><ol class="passos">'+i.estrutura.map(function(p){return '<li><div class="n">'+esc(p.t)+'</div><div><b>'+esc(p.n)+'</b><span>'+esc(p.d)+'</span></div></li>'}).join("")+'</ol></div>'+
+    '<div><h2>Sugestões para o seu <em>vídeo</em></h2><ul class="lista">'+i.aplicar.map(function(a){return '<li>'+esc(a)+'</li>'}).join("")+'</ul></div>'+
+    '<div><h2>Ideia de <em>fala</em></h2><div class="fala">'+esc(i.exemplo)+'</div></div>'+
+    '<div><div class="eyebrow" style="margin-bottom:8px">Dados do evento para usar</div><div class="dados">'+i.usar.map(function(u){return '<span class="pill" style="background:var(--accent);color:#fff">'+esc(u)+'</span>'}).join("")+'</div></div>'+
+    '<div class="acoes">'+botaoLink(i,"")+'<button class="btn ghost" data-fechar>Voltar às ideias</button></div>'+
+   '</div></div></div></div>';
+  var raiz=document.getElementById("janela-raiz");
+  raiz.innerHTML=html;
+  document.body.style.overflow="hidden";
+  var f=raiz.querySelector(".fechar");if(f)f.focus();
+}
+function fecharJanela(){
+  document.getElementById("janela-raiz").innerHTML="";
+  document.body.style.overflow="";
+}
+function tocar(id,caixa){
+  var i=achar(id);if(!i||!i.video)return;
+  var v=document.createElement("video");
+  v.controls=true;v.autoplay=true;v.playsInline=true;v.preload="metadata";v.src=i.video;
+  if(i.capa)v.poster=i.capa;
+  v.setAttribute("aria-label",i.titulo);
+  v.addEventListener("error",function(){
+    caixa.innerHTML='<div class="vazio"><b>Não abriu aqui</b><small>Use o botão para abrir o vídeo original</small></div>'+tarjaHTML(i);
+  });
+  caixa.innerHTML="";caixa.appendChild(v);caixa.insertAdjacentHTML("beforeend",tarjaHTML(i));
+  var p=v.play();if(p&&p.catch)p.catch(function(){});
+}
+function aviso(t){
+  var el=document.createElement("div");el.className="aviso-copia";el.setAttribute("role","status");el.textContent=t;
+  document.body.appendChild(el);setTimeout(function(){el.remove()},2000);
+}
+function render(){
+  renderSide();
+  document.getElementById("app").innerHTML=ESTADO.aba==="ideias"?renderIdeias():renderEvento();
+}
+function ir(aba){
+  ESTADO.aba=aba;ESTADO.filtro="Todos";
+  if(location.hash!=="#"+aba){try{history.replaceState(null,"","#"+aba)}catch(e){location.hash=aba}}
+  render();window.scrollTo(0,0);
+}
+document.addEventListener("click",function(e){
+  var el=e.target.closest("[data-aba],[data-filtro],[data-ver],[data-tocar],[data-fechar],[data-fundo],[data-copiar]");
+  if(!el)return;var d=el.dataset;
+  if(d.fundo!==undefined){if(e.target===el)fecharJanela();return}
+  if(d.fechar!==undefined){fecharJanela();return}
+  if(d.aba){ir(d.aba);return}
+  if(d.filtro){ESTADO.filtro=d.filtro;render();return}
+  if(d.ver){abrirJanela(d.ver);return}
+  if(d.tocar){tocar(d.tocar,el.closest(".capa"));return}
+  if(d.copiar!==undefined){
+    var f=FATOS[+d.copiar],txt=f[0]+": "+f[1];
+    try{navigator.clipboard.writeText(txt).then(function(){aviso("Texto copiado")},function(){aviso("Não foi possível copiar. Selecione o texto e copie.")})}
+    catch(err){aviso("Não foi possível copiar. Selecione o texto e copie.")}
+  }
+});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")fecharJanela()});
+window.addEventListener("hashchange",function(){var h=location.hash.slice(1);if(h==="ideias"||h==="evento"){ESTADO.aba=h;render()}});
+var h0=location.hash.slice(1);if(h0==="evento")ESTADO.aba="evento";
+render();
+})();
+</script>
+</body>
+</html>
